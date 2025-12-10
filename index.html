@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>limitless 印象派水彩</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="/home/favicon.ico">
+    <link rel="stylesheet" href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <canvas id="glcanvas"></canvas>
+
+    <!-- 控制面板 -->
+    <div class="controls">
+        <div class="left-column">
+            <h3 style="border-bottom: 1px solid #ccc; margin: 0 0 10px 0; padding-bottom: 5px;">limitless 印象派水彩</h3>
+            <p>当前帧率: <code id="bkframerate">帧率测定中...</code> Hz</p>
+            <div class="control-group">
+                <label>色块密度</label>
+                <input type="range" id="scale" min="0.01" max="2.0" step="0.01" value="0.6">
+            </div>
+
+            <div class="control-group">
+                <label>色彩面积占比</label>
+                <input type="range" id="density" min="-1" max="1" step="0.01" value="0.41">
+            </div>
+
+            <div class="control-group">
+                <label>湿润模糊程度</label>
+                <input type="range" id="wetness" min="0.0" max="1.5" step="0.01" value="1">
+            </div>
+
+            <div class="control-group">
+                <label>演化速度</label>
+                <input type="range" id="speed" min="0.0" max="2.0" step="0.01" value="0.2">
+            </div>
+
+            <div class="control-group">
+                <label>纸张颗粒度尺寸</label>
+                <input type="range" id="kelidu" min="10" max="500" step="1" value="92">
+            </div>
+
+            <div class="control-group">
+                <label>纸张颗粒度强度</label>
+                <input type="range" id="kelidu_amp" min="0." max="0.2" step="0.001" value="0.016">
+            </div>
+
+            <div class="control-group">
+                <label>配色方案 (每行一个HEX颜色, 至少2行颜色)</label>
+                <!-- textarea 允许用户粘贴任意多行颜色 -->
+                <textarea id="colorInput" spellcheck="false">
+#f1f1f1
+#909597
+#cdc6b7
+#a1adad
+#bfcacb
+#d0d0d0
+#b9b2a6</textarea>
+                <button id="updateBtn">应用颜色</button>
+            </div>
+
+            <div class="control-group">
+                <button id="showParamsBtn">显示参数设置</button>
+            </div>
+        </div>
+
+        <div class="right-column">
+
+            <h3 style="border-bottom: 1px solid #ccc; margin: 0 0 10px 0; padding-bottom: 5px;">说明</h3>
+            <p>
+                建议颜色:<br>
+                #f1eccc // 纸黄<br>
+                #8f99a6 // 灰蓝<br>
+                #d4cfc2 // 暖灰<br>
+                #66808c // 深青灰<br>
+                或者:<br>
+                #f1eccc // 纸黄<br>
+                #909597<br>
+                #cdc6b7<br>
+                #a1adad<br>
+                #bfcacb<br>
+                #d0d0d0<br>
+                #b9b2a6<br>
+                设定颜色后要点击一次应用颜色才能生效。<br>
+                滚动条是实时的。<br>
+                滚动条也可以用鼠标滚轮微调。<br>
+                如果5s内鼠标不划过网页，这个窗口会暂时隐藏，动动鼠标这就又出来了。<br>
+                <br>
+                2025年12月9日<br>
+                NGC13009
+            </p>
+        </div>
+    </div>
+
+    <!-- 引入主逻辑脚本 -->
+    <script src="main.js" type="module"></script>
+</body>
+
+</html>
